@@ -1,7 +1,9 @@
 import axios from "axios"
 
 // Base URL for all employee API endpoints
-const BASE_URL = "http://localhost:8000/employees"
+// Uses environment variable if set, otherwise defaults to production URL
+// For local development, create a .env.local file with: VITE_API_BASE_URL=http://localhost:8000/employees
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://employeesystembackend.onrender.com/employees"
 
 // Get all employees
 export const getAllEmployees = async () => {
